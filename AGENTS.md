@@ -15,6 +15,29 @@ Read the agent role files only when the prompt strictly matches your role.
 
 Any other prompt, including an ordinary chat, does not read it.
 
+## Agents started by Fugue
+
+A Fugue agent follows its Fugue prompt. It skips the "Find your role" table and the role files, and where `docs/dev/` says the orchestrator runs the gate, commits or opens the pull request, the Fugue prompt decides instead. It follows every rule in "Rules for every role" except "Do only what your role file allows".
+
+A Fugue agent that commits runs every command in [Checks](#checks) before each commit and reports each result. A failing command is fixed before the commit, never skipped.
+
+## Checks
+
+These are the gate commands from [testing.md](docs/dev/delivery/testing.md#gate-before-push) without `cargo test-full`, which stays in the gate before a push; run them from the repository root:
+
+```sh
+cargo fmt --all --check
+cargo clippy --locked --workspace --all-targets -- -D warnings
+cargo clippy --locked --workspace --test '*' -- -D warnings
+cargo build --locked --workspace
+cargo test --locked --workspace
+cargo test-pr --locked
+bash scripts/check-layers-test.sh
+scripts/check-layers.sh --enforce
+bash scripts/check-file-size-test.sh
+bash scripts/check-file-size.sh
+```
+
 ## Rules for every role
 
 - Read [GLOSSARY.md](GLOSSARY.md) and use its terms exactly as defined, never use a defined word in another sense.
@@ -42,7 +65,7 @@ Any other prompt, including an ordinary chat, does not read it.
 - Tests: `tests/`.
 - Module map and where each rule lives: [docs/dev/library/modules.md](docs/dev/library/modules.md).
 - Process: [docs/dev/README.md](docs/dev/README.md) and the rest of `docs/dev/`.
-- Agent roles: `docs/dev/agents/`.
+- Agent roles: `docs/dev/agents/`; agents started by Fugue use their Fugue prompt instead.
 - Terms: [GLOSSARY.md](GLOSSARY.md).
 - Issue forms: `.github/ISSUE_TEMPLATE/`. CI: `.github/workflows/`.
 - Scripts: `scripts/`.

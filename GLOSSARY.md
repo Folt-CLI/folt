@@ -36,6 +36,7 @@ Read this file before analysis or implementation. Terms are exact: use each only
 - [folio-name](#folio-name)
 - [front matter](#front-matter)
 - [fsx](#fsx)
+- [Fugue agent](#fugue-agent)
 - [gate](#gate)
 - [home](#home)
 - [home lock](#home-lock)
@@ -846,6 +847,15 @@ Read this file before analysis or implementation. Terms are exact: use each only
 - **Code:** none (process term; see `docs/dev/agents/`)
 - **Related:** [implementation agent](#implementation-agent), [analysis agent](#analysis-agent), [work item](#work-item).
 - **Not:** The Scope section of a ticket or the scope of an option nobody selected.
+- **Status:** decided
+
+### Fugue agent
+
+- **Layer:** Process
+- **Definition:** An agent that Fugue starts for one step of its flow, such as planning, implementing or reviewing a ticket. It follows its Fugue prompt instead of a role file; one that commits runs the checks listed in `AGENTS.md` before each commit.
+- **Code:** none (process term; see [AGENTS.md](AGENTS.md#agents-started-by-fugue))
+- **Related:** [role file](#role-file), [orchestrator](#orchestrator).
+- **Not:** The implementation agent, analysis agent or review agent of a role file.
 - **Status:** decided
 
 ### role file
